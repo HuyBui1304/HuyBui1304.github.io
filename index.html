@@ -149,6 +149,7 @@ section{padding-block:72px 8px}
 .cards .thresholds span:first-child{color:var(--muted)}
 .cards .thresholds span+span{padding-left:7ch;text-indent:-7ch}
 .cards .private{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.p-head .private{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .group-head{margin:0 0 14px}
 .cards+.group-head{margin-top:48px}
 .group-head+.cards{margin-top:0}
@@ -241,42 +242,172 @@ dialog#lb #lbclose{font:500 14px var(--f-body);color:#fff;background:rgba(255,25
 </header>
 
 <section id="ai" style="padding-top:24px">
-  <div class="sec-head"><h2>AI projects</h2><a class="repo" href="https://github.com/HuyBui1304?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub ↗</a></div>
+  <div class="sec-head"><h2>AI projects</h2><span class="label">Click any image to enlarge</span></div>
 
-  <p class="label group-head">Computer vision</p>
-  <div class="cards">
-    <article>
-      <span class="label">IEEE ICCITX 2026 · first author</span>
+  <!-- AI 1: shrimp disease detection -->
+  <article class="project">
+    <div class="p-head">
+      <span class="label">Computer vision · IEEE ICCITX 2026 · first author</span>
       <h3>Shrimp Black Spot Disease Detection</h3>
-      <p>A farm-level dataset of 1,010 images with bounding-box labels, seven detectors (YOLO, RT-DETR, Faster R-CNN, EfficientDet) tested on the same split and three seeds, and the best model running in a FastAPI web app and an offline Android app.</p>
-      <span class="metric">YOLO11n · 93.6% mAP@50</span>
-      <div class="links"><a class="repo" href="https://github.com/HuyBui1304/Shrimp-detection" target="_blank" rel="noopener">Code on GitHub ↗</a><a class="repo" href="https://ieeexplore.ieee.org/document/11679907" target="_blank" rel="noopener">Paper ↗</a></div>
-    </article>
-    <article>
-      <span class="label">EVN HCMC internship · 2025</span>
-      <h3>PPE Compliance Detection</h3>
-      <p>A PyTorch computer vision model that checks whether electricity field workers are wearing safety helmets.</p>
-      <span class="metric">88.7% recall · 82.4% precision</span>
-      <span class="private">Internship project · code not public</span>
-    </article>
-    <article>
-      <span class="label">Workplace attendance · runs offline</span>
-      <h3>Face Recognition Attendance System</h3>
-      <p>Webcam check-in on an ordinary CPU: Haar face detection, SFace embeddings and a stranger gallery that rejects unknown faces. The accept threshold is tuned by leave-one-out to keep false accepts low, and failed detections go to manual review.</p>
-      <span class="metric">OpenCV · SFace (ONNX) · CPU only</span>
-      <span class="private">Private repo · code not public</span>
-    </article>
-  </div>
+      <p class="summary">A detector that spots black spot disease on farmed shrimp, built from a farm-level image dataset and shipped as a web app and an offline Android app. Seven detectors were compared under one protocol before choosing YOLO11n.</p>
+      <div class="tags"><span class="tag">YOLO11</span><span class="tag">PyTorch</span><span class="tag">Roboflow</span><span class="tag">FastAPI</span><span class="tag">Flutter · TFLite</span></div>
+      <div class="links"><a class="repo" href="https://github.com/HuyBui1304/Shrimp-detection" target="_blank" rel="noopener">View the code on GitHub ↗</a><a class="repo" href="https://ieeexplore.ieee.org/document/11679907" target="_blank" rel="noopener">Read the paper ↗</a></div>
+    </div>
+    <div class="viewer" data-gallery>
+      <figure class="stage">
+        <button class="shot" type="button" aria-label="Enlarge image"><img src="img/ai/shrimp-1.jpg" alt="Detections: input photo and YOLO11n output, one healthy and two diseased shrimp." width="1920" height="1080"></button>
+        <figcaption class="cap"><span><b>Detections.</b> <span class="txt">Input photo and YOLO11n output: one healthy and two diseased shrimp.</span></span><span class="count">1 / 4</span></figcaption>
+      </figure>
+      <div class="thumbs" style="--cols:4">
+        <button class="thumb" type="button" aria-pressed="true" data-full="img/ai/shrimp-1.jpg" data-cap="Input photo and YOLO11n output: one healthy and two diseased shrimp."><img src="img/thumbs/shrimp-1.jpg" alt="" width="480" height="270"><span>Detections</span></button>
+        <button class="thumb" type="button" aria-pressed="false" data-full="img/ai/shrimp-2.jpg" data-cap="The same model on a wider tank shot, boxes shown above 0.5 confidence."><img src="img/thumbs/shrimp-2.jpg" alt="" width="480" height="270"><span>Tank photo</span></button>
+        <button class="thumb" type="button" aria-pressed="false" data-full="img/ai/shrimp-3.jpg" data-cap="From labelled farm photos to a FastAPI web app and an offline Android app, with the checks in between."><img src="img/thumbs/shrimp-3.jpg" alt="" width="480" height="270"><span>Pipeline</span></button>
+        <button class="thumb" type="button" aria-pressed="false" data-full="img/ai/shrimp-4.jpg" data-cap="Seven detectors on the same split, image size and seeds; mean of three seeds on the test set."><img src="img/thumbs/shrimp-4.jpg" alt="" width="480" height="270"><span>Benchmark</span></button>
+      </div>
+    </div>
+    <div class="p-body">
+      <div>
+        <h4>Key results</h4>
+        <ul class="insights">
+          <li><span class="n">0.936</span><span>mAP@50 for YOLO11n on the held-out test set (0.807 mAP@50–95), the best of seven detectors, averaged over three seeds.</span></li>
+          <li><span class="n">1,010</span><span>farm images with bounding-box labels in two classes, Healthy and Diseased, split 707 / 202 / 101.</span></li>
+          <li><span class="n">Offline</span><span>The Android app runs the model on the phone, with no server and no network, so it can be used beside the pond.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>My work</h4>
+        <ul>
+          <li>Built the farm-level dataset and exported it in YOLO and COCO formats for different detector families.</li>
+          <li>Trained YOLOv8n/s, YOLO11n/s, RT-DETR-L, Faster R-CNN and EfficientDet-D0 under one protocol: same split, image size and seeds, checkpoint chosen on validation, test set scored once.</li>
+          <li>Served the model in a FastAPI app (image upload, video stream, live camera) and a Flutter app through TFLite.</li>
+          <li>Cross-checked TFLite boxes against PyTorch and fixed a letterbox rounding bug that shifted every box by a few pixels.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
 
-  <p class="label group-head">NLP &amp; LLM apps</p>
-  <div class="cards">
-    <article>
+  <!-- AI 2: face recognition attendance -->
+  <article class="project">
+    <div class="p-head">
+      <span class="label">Computer vision · face recognition</span>
+      <h3>Face Recognition Attendance System</h3>
+      <p class="summary">Webcam check-in for an office that runs offline on an ordinary CPU. It recognises enrolled staff, rejects strangers and turns every sighting into a daily timesheet. The accept threshold is tuned to keep false accepts low, because a stranger checking in for someone else is worse than asking a real employee to try again.</p>
+      <div class="tags"><span class="tag">OpenCV</span><span class="tag">SFace · ONNX</span><span class="tag">NumPy</span><span class="tag">FastAPI</span><span class="tag">unittest</span></div>
+      <span class="private">Private repository · code not public</span>
+    </div>
+    <div class="viewer" data-gallery>
+      <figure class="stage">
+        <button class="shot" type="button" aria-label="Enlarge image"><img src="img/ai/face-1.jpg" alt="How it works: from a webcam frame to a daily timesheet, offline on an ordinary CPU." width="1920" height="1080"></button>
+        <figcaption class="cap"><span><b>How it works.</b> <span class="txt">From a webcam frame to a daily timesheet, offline on an ordinary CPU.</span></span><span class="count">1 / 2</span></figcaption>
+      </figure>
+      <div class="thumbs" style="--cols:4">
+        <button class="thumb" type="button" aria-pressed="true" data-full="img/ai/face-1.jpg" data-cap="From a webcam frame to a daily timesheet, offline on an ordinary CPU."><img src="img/thumbs/face-1.jpg" alt="" width="480" height="270"><span>How it works</span></button>
+        <button class="thumb" type="button" aria-pressed="false" data-full="img/ai/face-2.jpg" data-cap="The accept rule and the leave-one-out threshold search over known faces, impostor claims and strangers."><img src="img/thumbs/face-2.jpg" alt="" width="480" height="270"><span>Validation</span></button>
+      </div>
+    </div>
+    <div class="p-body">
+      <div>
+        <h4>Key results</h4>
+        <ul class="insights">
+          <li><span class="n">3</span><span>groups scored in leave-one-out tests to choose the threshold: known faces, impostor claims and strangers, so false accepts are measured, not guessed.</span></li>
+          <li><span class="n">0.60</span><span>default accept threshold, kept deliberately strict: a false accept costs more than a retry.</span></li>
+          <li><span class="n">≤ 0.4 s</span><span>per frame on an ordinary CPU (0.2–0.4 s), with no GPU and no network.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>My work</h4>
+        <ul>
+          <li>Audited the photo set person by person, cropped faces with Haar detection and set aside photos with no detected face for manual review.</li>
+          <li>Built one prototype per person from frozen SFace embeddings, plus a separate gallery of stranger photos; a face is accepted only with a high score and a clear margin over the closest stranger.</li>
+          <li>Wrote the timesheet logic as pure, unit-tested code: a half-day with no sighting is flagged for review instead of being marked late or early.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- AI 3: civil law RAG assistant -->
+  <article class="project">
+    <div class="p-head">
       <span class="label">LLM application · RAG</span>
       <h3>Vietnamese Civil Law Assistant</h3>
-      <p>Question answering over Vietnam's 2015 Civil Code from text, voice or image input. Compares FAISS, Chroma and Qdrant, and benchmarks retrieval with Recall@K and MRR.</p>
-      <span class="metric">Qdrant · Gemini · LangGraph · FastAPI</span>
-      <a class="repo" href="https://github.com/HuyBui1304/Vietnamese_Civil_Law_Assistant" target="_blank" rel="noopener">Code on GitHub ↗</a>
-    </article>
+      <p class="summary">A legal assistant that answers questions about Vietnam's 2015 Civil Code, typed, spoken or photographed, and grounds each answer in the articles it retrieves. Retrieval and answers are both evaluated, not just demoed.</p>
+      <div class="tags"><span class="tag">LangGraph</span><span class="tag">Gemini</span><span class="tag">Qdrant · FAISS · Chroma</span><span class="tag">Whisper</span><span class="tag">Tesseract OCR</span><span class="tag">FastAPI</span></div>
+      <a class="repo" href="https://github.com/HuyBui1304/Vietnamese_Civil_Law_Assistant" target="_blank" rel="noopener">View the code on GitHub ↗</a>
+    </div>
+    <div class="viewer" data-gallery>
+      <figure class="stage">
+        <button class="shot" type="button" aria-label="Enlarge image"><img src="img/ai/law-1.jpg" alt="Architecture: building the knowledge base and answering a question through a LangGraph router." width="1920" height="1080"></button>
+        <figcaption class="cap"><span><b>Architecture.</b> <span class="txt">Building the knowledge base, and the path a question takes through a LangGraph router.</span></span><span class="count">1 / 3</span></figcaption>
+      </figure>
+      <div class="thumbs" style="--cols:4">
+        <button class="thumb" type="button" aria-pressed="true" data-full="img/ai/law-1.jpg" data-cap="Building the knowledge base, and the path a question takes through a LangGraph router."><img src="img/thumbs/law-1.jpg" alt="" width="480" height="270"><span>Architecture</span></button>
+        <button class="thumb" type="button" aria-pressed="false" data-full="img/ai/law-2.jpg" data-cap="Retrieval metrics for each vector store and chunking strategy, and an LLM judge for the answers."><img src="img/thumbs/law-2.jpg" alt="" width="480" height="270"><span>Evaluation</span></button>
+        <button class="thumb" type="button" aria-pressed="false" data-full="img/ai/law-3.jpg" data-cap="The Vietnamese web chat for text, voice and image questions, shown here without the backend running."><img src="img/thumbs/law-3.jpg" alt="" width="480" height="270"><span>Chat UI</span></button>
+      </div>
+    </div>
+    <div class="p-body">
+      <div>
+        <h4>What is measured</h4>
+        <ul class="insights">
+          <li><span class="n">3</span><span>vector stores, FAISS, Chroma and Qdrant, benchmarked on the same test set with Recall@3, Recall@5, MRR and latency.</span></li>
+          <li><span class="n">2</span><span>chunking strategies compared: fixed 500-character windows against one chunk per legal article.</span></li>
+          <li><span class="n">2</span><span>scores per answer from an LLM judge: faithfulness to the retrieved articles and relevance to the question.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>My work</h4>
+        <ul>
+          <li>Extracted the Civil Code with Vietnamese OCR, chunked it two ways and embedded the chunks with all-MiniLM-L6-v2.</li>
+          <li>Built a LangGraph router that sends each question to law retrieval, web search or a direct answer, with Gemini writing the reply.</li>
+          <li>Generated a test set where each question is tied to its source article, and wrote the retrieval benchmark and the LLM-judge evaluation.</li>
+          <li>Served it through FastAPI (text, audio, image and text-to-speech), a web chat UI and a terminal chatbot.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- AI 4: fraud detection with Spark -->
+  <article class="project">
+    <div class="p-head">
+      <span class="label">Machine learning · PySpark</span>
+      <h3>Credit Card Fraud Detection with Spark</h3>
+      <p class="summary">About 1.85M card transactions, of which roughly 0.5% are fraud. Accuracy is meaningless here, since a model that catches no fraud still scores 99.6%, so models are compared on recall, precision and AUC-PR, and the alert threshold is treated as a business choice.</p>
+      <div class="tags"><span class="tag">PySpark</span><span class="tag">Spark SQL</span><span class="tag">Spark MLlib</span><span class="tag">Structured Streaming</span></div>
+      <a class="repo" href="https://github.com/HuyBui1304/Spark-fraud-detection" target="_blank" rel="noopener">View the code on GitHub ↗</a>
+    </div>
+    <div class="viewer" data-gallery>
+      <figure class="stage">
+        <button class="shot" type="button" aria-label="Enlarge image"><img src="img/ai/fraud-1.jpg" alt="Threshold: precision, recall and F1 across alert thresholds." width="1920" height="1080"></button>
+        <figcaption class="cap"><span><b>Threshold.</b> <span class="txt">Precision, recall and F1 across alert thresholds on training data: 0.35 maximises F1, 0.10 favours recall.</span></span><span class="count">1 / 3</span></figcaption>
+      </figure>
+      <div class="thumbs" style="--cols:4">
+        <button class="thumb" type="button" aria-pressed="true" data-full="img/ai/fraud-1.jpg" data-cap="Precision, recall and F1 across alert thresholds on training data: 0.35 maximises F1, 0.10 favours recall."><img src="img/thumbs/fraud-1.jpg" alt="" width="480" height="270"><span>Threshold</span></button>
+        <button class="thumb" type="button" aria-pressed="false" data-full="img/ai/fraud-2.jpg" data-cap="Test-set confusion matrices at both thresholds: 588 against 373 missed frauds, 327 against 1,185 false alarms."><img src="img/thumbs/fraud-2.jpg" alt="" width="480" height="270"><span>Confusion matrices</span></button>
+        <button class="thumb" type="button" aria-pressed="false" data-full="img/ai/fraud-3.jpg" data-cap="Transaction category, amount, age and hour carry most of the gradient boosted trees model."><img src="img/thumbs/fraud-3.jpg" alt="" width="480" height="270"><span>Feature importance</span></button>
+      </div>
+    </div>
+    <div class="p-body">
+      <div>
+        <h4>Key results</h4>
+        <ul class="insights">
+          <li><span class="n">72.6%</span><span>of frauds caught at 82.6% precision with the alert threshold at 0.35, the best F1.</span></li>
+          <li><span class="n">82.6%</span><span>caught at 59.9% precision at 0.10: 215 more frauds found for 858 more false alarms.</span></li>
+          <li><span class="n">0.832</span><span>AUC-PR for gradient boosted trees, the best of nine model setups.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>My work</h4>
+        <ul>
+          <li>Explored the data and engineered features with Spark SQL: amount, hour, day, month, age and distance to the merchant.</li>
+          <li>Compared nine setups (three datasets × logistic regression, random forest and gradient boosted trees) with 5-fold cross-validation inside the pipeline, so nothing leaks from the test folds.</li>
+          <li>Tuned the alert threshold on training data and scored new transactions in real time with Structured Streaming.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="subhead"><h3>More AI and machine learning projects</h3><a class="repo" href="https://github.com/HuyBui1304?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub ↗</a></div>
+  <div class="cards pair">
     <article>
       <span class="label">LLM fine-tuning · LoRA</span>
       <h3>Smart Shopping Chatbot</h3>
@@ -291,20 +422,12 @@ dialog#lb #lbclose{font:500 14px var(--f-body);color:#fff;background:rgba(255,25
       <span class="metric">E5 + GMM · NMI 0.913 · ARI 0.820</span>
       <a class="repo" href="https://github.com/HuyBui1304/Vietnamese-product-clustering" target="_blank" rel="noopener">Code on GitHub ↗</a>
     </article>
-  </div>
-
-  <p class="label group-head">Machine learning</p>
-  <div class="cards pair">
     <article>
-      <span class="label">Big data · PySpark</span>
-      <h3>Credit Card Fraud Detection with Spark</h3>
-      <p>Spark SQL exploration and feature engineering on about 1.85M card transactions, nine model setups compared with 5-fold cross-validation, and real-time scoring with Structured Streaming.</p>
-      <div class="metric thresholds">
-        <span>Adjustable alert threshold</span>
-        <span>0.35 → 72.6%&nbsp;recall · 82.6%&nbsp;precision</span>
-        <span>0.10 → 82.6%&nbsp;recall · 59.9%&nbsp;precision</span>
-      </div>
-      <a class="repo" href="https://github.com/HuyBui1304/Spark-fraud-detection" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      <span class="label">Computer vision · EVN HCMC internship, 2025</span>
+      <h3>PPE Compliance Detection</h3>
+      <p>A PyTorch computer vision model that checks whether electricity field workers are wearing safety helmets, reducing reliance on manual safety inspections.</p>
+      <span class="metric">88.7% recall · 82.4% precision</span>
+      <span class="private">Internship project · code not public</span>
     </article>
     <article>
       <span class="label">Forecasting · EVN HCMC, 2025</span>
