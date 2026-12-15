@@ -248,7 +248,7 @@ dialog#lb #lbclose{font:500 14px var(--f-body);color:#fff;background:rgba(255,25
     <article>
       <span class="label">IEEE ICCITX 2026 · first author</span>
       <h3>Shrimp Black Spot Disease Detection</h3>
-      <p>A farm-level image dataset of healthy and diseased shrimp, four YOLO detectors compared over three random seeds, and the best model running in a FastAPI web app and an offline Android app.</p>
+      <p>A farm-level dataset of 1,010 images with bounding-box labels, seven detectors (YOLO, RT-DETR, Faster R-CNN, EfficientDet) tested on the same split and three seeds, and the best model running in a FastAPI web app and an offline Android app.</p>
       <span class="metric">YOLO11n · 93.6% mAP@50</span>
       <div class="links"><a class="repo" href="https://github.com/HuyBui1304/Shrimp-detection" target="_blank" rel="noopener">Code on GitHub ↗</a><a class="repo" href="https://ieeexplore.ieee.org/document/11679907" target="_blank" rel="noopener">Paper ↗</a></div>
     </article>
@@ -262,7 +262,7 @@ dialog#lb #lbclose{font:500 14px var(--f-body);color:#fff;background:rgba(255,25
     <article>
       <span class="label">Workplace attendance · runs offline</span>
       <h3>Face Recognition Attendance System</h3>
-      <p>Webcam check-in on an ordinary CPU: Haar face detection, SFace embeddings and a gallery of stranger photos that rejects unknown faces, with the accept threshold tuned by leave-one-out to keep false accepts low.</p>
+      <p>Webcam check-in on an ordinary CPU: Haar face detection, SFace embeddings and a stranger gallery that rejects unknown faces. The accept threshold is tuned by leave-one-out to keep false accepts low, and failed detections go to manual review.</p>
       <span class="metric">OpenCV · SFace (ONNX) · CPU only</span>
       <span class="private">Private repo · code not public</span>
     </article>
