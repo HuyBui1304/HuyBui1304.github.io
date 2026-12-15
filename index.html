@@ -290,7 +290,7 @@ dialog#lb #lbclose{font:500 14px var(--f-body);color:#fff;background:rgba(255,25
     <div class="p-head">
       <span class="label">Computer vision · face recognition</span>
       <h3>Face Recognition Attendance System</h3>
-      <p class="summary">A webcam attendance system for an office. It recognises staff, ignores strangers and builds the daily timesheet by itself, running offline on a normal CPU. Most of my effort went into avoiding false accepts, where a stranger gets checked in under someone else's name.</p>
+      <p class="summary">An attendance system I built end to end, from collecting the photos to a working webcam system. It recognises staff, rejects unknown faces and writes the daily timesheet by itself, running offline on a normal CPU. I tuned it to avoid false accepts, where someone gets checked in under another person's name.</p>
       <div class="tags"><span class="tag">OpenCV</span><span class="tag">SFace · ONNX</span><span class="tag">NumPy</span><span class="tag">FastAPI</span><span class="tag">unittest</span></div>
       <span class="private">Private repository · code not public</span>
     </div>
@@ -306,19 +306,20 @@ dialog#lb #lbclose{font:500 14px var(--f-body);color:#fff;background:rgba(255,25
     </div>
     <div class="p-body">
       <div>
-        <h4>Key results</h4>
+        <h4>Key numbers</h4>
         <ul class="insights">
-          <li><span class="n">3</span><span>groups of photos used to choose the threshold in a leave-one-out test: known faces, faces matched to the wrong name, and strangers.</span></li>
-          <li><span class="n">0.60</span><span>default threshold, set on the strict side because accepting a stranger is the worst mistake here.</span></li>
-          <li><span class="n">≤ 0.4 s</span><span>per frame on a normal CPU (0.2–0.4 s), no GPU needed.</span></li>
+          <li><span class="n">201</span><span>photos of six staff members collected for the system, all checked before use.</span></li>
+          <li><span class="n">21</span><span>photos where no face could be detected were caught automatically and sent for manual review instead of going into the model.</span></li>
+          <li><span class="n">≤ 0.4 s</span><span>per frame on a normal CPU (0.2–0.4 s), running live from a webcam without internet.</span></li>
         </ul>
       </div>
       <div>
         <h4>My work</h4>
         <ul>
-          <li>Checked each person's photos and cropped the faces with OpenCV; photos where no face was found went to a folder for manual review.</li>
-          <li>Built one reference vector per person from SFace embeddings, plus a separate set of stranger photos. A face is accepted only if it scores high enough and is clearly closer to a staff member than to any stranger.</li>
-          <li>Wrote and tested the timesheet rules: if half a day has no scan, the day is flagged for review instead of being marked late or early.</li>
+          <li><b>Data collection:</b> collected the staff photos and checked every file (readable, consistent resolution) before use.</li>
+          <li><b>Cleaning:</b> detected and cropped faces with OpenCV; photos with no detectable face went to a manual-review folder.</li>
+          <li><b>Model:</b> built one reference vector per person from SFace embeddings, with an optional gallery of stranger photos, and chose the accept threshold with a leave-one-out test.</li>
+          <li><b>Deployment:</b> turned it into a live webcam app with a FastAPI endpoint, plus timesheet rules with unit tests: a half-day without a scan is flagged for review, not marked late.</li>
         </ul>
       </div>
     </div>
